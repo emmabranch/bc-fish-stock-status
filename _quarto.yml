@@ -5,6 +5,7 @@ project:
     - index.qmd
     - cards.qmd
     - explore.qmd
+    - analysis.qmd
     - methods.qmd
     - about.qmd
     - story.qmd
@@ -31,6 +32,8 @@ website:
         text: Stock cards
       - href: explore.qmd
         text: Explore
+      - href: analysis.qmd
+        text: Analysis
       - href: story.qmd
         text: Story
       - href: methods.qmd

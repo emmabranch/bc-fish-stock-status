@@ -16,7 +16,7 @@ An exploratory, open-data project that compiles the status of ten British Columb
 - **Cross-checks**: herring limits derived from RAM Legacy are compared with the values reported in DFO's 2024 survey (differences of 0.2% to 11.8%), and each stock's latest indicator is compared with its DFO 2024 status zone (7 of 7 consistent).
 - **Figures**: biomass "stripes", Kobe plots (static and animated), and trend panels.
 - **Reports**: a parameterised Quarto template (`reports/rapid_assessment.qmd`) that renders a 2-page PDF for any stock.
-- **Website**: an interactive map with stock cards, an Explore page, a scrolling story, and a Methods and data page.
+- **Website**: an interactive map with stock cards, an Explore page, an Analysis page (episodes below the limit with a Kaplan-Meier estimate of time to recovery, a sensitivity analysis of the limit reference points, and recent trends with 95% confidence intervals), a scrolling story, and a Methods and data page.
 
 ## Stocks and data tiers
 
@@ -72,7 +72,8 @@ Requires R (4.3 or later), Quarto (1.4 or later), and the packages installed by 
 8. `R/09_render_reports.R`: one PDF per stock in `reports/output/`
 9. `R/10_make_site_files.R`: stock pages and card styles
 10. `R/11_make_banner.R`: the stripe banner on the home page
-11. `quarto render`: builds the website into `docs/`
+11. `R/12_analysis.R`: data for the Analysis page (episodes, sensitivity analysis, trends)
+12. `quarto render`: builds the website into `docs/`
 
 Scripts `02_inspect.R` and `03_explore_stocks.R` are exploratory checks and are not needed to rebuild the outputs.
 

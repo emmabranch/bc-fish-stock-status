@@ -44,6 +44,7 @@ An open-data look at the status of ten British Columbia fish and shellfish stock
 
 ```{r}
 #| label: stats
+#| column: page
 div(
   class = "stat-row lift",
   div(class = "stat-box", div(class = "num", nrow(cards)),
@@ -70,7 +71,7 @@ make_stock_map(cards, link_prefix = "stocks/")
 
 ![](figures/coastwide_stripes.png){fig-alt="Stripes showing biomass relative to the limit reference point for eight BC stocks from 1951 to 2021."}
 
-Each row is a stock and each stripe is a year. Red years are below the stock's limit reference point, the level below which DFO considers serious harm to be occurring. Herring rows show a coast-wide low in the late 1960s and a second, later low on the West Coast of Vancouver Island and the Central Coast. Haida Gwaii herring is the one stock below its limit in its most recent year, which matches its Critical zone in DFO's 2024 survey.
+Each row is a stock and each stripe is a year. Red years are below the stock's limit reference point, the level below which DFO considers serious harm to be occurring. Herring rows show a coast-wide low in the late 1960s and a second, later low on the West Coast of Vancouver Island, the Central Coast, and Prince Rupert District. Haida Gwaii herring is the one stock below its limit in its most recent year, which matches its Critical zone in DFO's 2024 survey.
 
 ## What this is, and what it is not
 

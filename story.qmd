@@ -95,7 +95,7 @@ To compare all eight assessed stocks, each is measured against its own limit ref
 
 Herring in every area dropped below its limit in the late 1960s. [@cr-stripes]{scale-by="1.8" pan-to="25%,-20%"}
 
-The West Coast of Vancouver Island and the Central Coast had a second low period in the mid to late 2000s. [@cr-stripes]{scale-by="1.8" pan-to="-25%,-10%"}
+The West Coast of Vancouver Island, the Central Coast, and Prince Rupert District had a second low period in the mid to late 2000s. [@cr-stripes]{scale-by="1.8" pan-to="-25%,-10%"}
 
 Haida Gwaii is the only stock below its limit in its latest year, 2018. DFO's 2024 survey places it in the Critical zone. [@cr-stripes]{scale-by="2" pan-to="-22%,-50%"}
 

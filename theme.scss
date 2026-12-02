@@ -46,9 +46,10 @@
 }
 .column .stock-card { width: 100%; max-width: 380px; }
 
-/* ---------- Charts and tables: white panels with an ink outline ---------- */
+/* ---------- Charts and tables: paper panels with an ink outline ----------
+   The charts are drawn on paper, so the panels match them and the page. */
 main img.img-fluid {
-  background: #ffffff;
+  background: #F3EEE3;
   border: 2px solid #111111;
   padding: 10px;
   box-shadow: 4px 4px 0 #111111;
@@ -56,7 +57,7 @@ main img.img-fluid {
 /* Plotly charts set their own fixed size, so the panel goes on the box around
    the chart instead, which grows to fit it */
 .cell-output-display:has(> .plotly.html-widget) {
-  background: #ffffff;
+  background: #F3EEE3;
   border: 2px solid #111111;
   box-shadow: 4px 4px 0 #111111;
   padding: 8px;
@@ -65,8 +66,8 @@ main img.img-fluid {
 }
 /* Let each chart be as tall as it draws itself (one was cut off at the bottom) */
 .cell-output-display:has(> .plotly.html-widget) > .plotly.html-widget { height: auto !important; }
-.table { background: #ffffff; border: 2px solid #111111; font-size: 0.95rem; }
-.table thead th { background: #F3EEE3; }
+.table { background: #F3EEE3; --bs-table-bg: #F3EEE3; border: 2px solid #111111; font-size: 0.95rem; }
+.table thead th { background: #E3B706; border-bottom: 2px solid #111111; }   /* the project pop colour */
 
 /* ---------- Notes ---------- */
 .disclaimer {
@@ -81,14 +82,24 @@ main img.img-fluid {
 
 /* ---------- Scrolling story: room for the chart outlines and shadows ---------- */
 .cr-section { --cr-narrative-border-radius: 0; }
-.cr-section .narrative-col .narrative { border-radius: 0 !important; }
+.cr-section .narrative-col .narrative {
+  background: #ffffff;
+  border: 2px solid #111111;
+  border-left: 8px solid #006F2E;   /* the project colour */
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #111111;
+  padding: 1.1rem 1.3rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+/* Less empty scrolling between steps (closeread's default is 45svh above and below each) */
+.cr-section .narrative-col .trigger { padding-block: 28svh; }
 .cr-section .sticky-col .sticky-col-stack { padding: 0 1.5rem 0 0.5rem; }
 
 /* ---------- Scrolling story on phones ----------
    Closeread stacks the chart behind the text on narrow screens. Pin the chart
    to the top of the screen so the text boxes pass underneath it, rather than
    over the middle of it. */
-.cr-section .narrative-col .narrative { border: 2px solid #111111; }
 @media (max-width: 575.98px) {
   .cr-section .sticky-col .sticky-col-stack { padding: 1rem 1rem 0 0.75rem; align-items: start; }
   .cr-section .sticky-col .sticky-col-stack .sticky { margin: 0 auto auto !important; }

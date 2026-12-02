@@ -46,6 +46,7 @@ p <- ggplot(d, aes(year, label, fill = log2(value), text = hover)) +
   theme(panel.grid = element_blank(), legend.position = "none")
 
 ggplotly(p, tooltip = "text", height = 460) |>
+  eb_plotly(grid = "none") |>
   config(displayModeBar = FALSE)
 ```
 
@@ -53,4 +54,4 @@ ggplotly(p, tooltip = "text", height = 460) |>
 
 ![](figures/herring_stripes.png){fig-alt="Stripes showing Pacific herring spawning biomass relative to the limit reference point for five BC areas, 1951 to 2018."}
 
-Pacific herring is assessed separately in five major areas. All five show a low period in the late 1960s. The West Coast of Vancouver Island and the Central Coast had a second low period in the mid to late 2000s. Haida Gwaii spent most years after 2000 below its limit.
+Pacific herring is assessed separately in five major areas. All five show a low period in the late 1960s. The West Coast of Vancouver Island, the Central Coast, and Prince Rupert District had a second low period in the mid to late 2000s. Haida Gwaii spent most years after 2000 below its limit.

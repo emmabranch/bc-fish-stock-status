@@ -1,0 +1,162 @@
+---
+title: "Analysis"
+subtitle: "Episodes below the limit, a sensitivity analysis of the limits, and recent trends"
+---
+
+```{r}
+#| label: setup
+source(here::here("R", "functions.R"))
+source(here::here("R", "plot_functions.R"))
+
+db_dir   <- here::here("data", "processed")
+episodes <- readr::read_csv(file.path(db_dir, "analysis_episodes.csv"), show_col_types = FALSE)
+km       <- readr::read_csv(file.path(db_dir, "analysis_km.csv"), show_col_types = FALSE)
+sens     <- readr::read_csv(file.path(db_dir, "analysis_lrp_sensitivity.csv"), show_col_types = FALSE)
+trends   <- readr::read_csv(file.path(db_dir, "analysis_trends.csv"), show_col_types = FALSE)
+
+main  <- "#006F2E"
+red   <- "#A3241A"
+grey  <- "#5A544A"
+
+n_ep       <- nrow(episodes)
+n_cens     <- sum(!episodes$recovered)
+n_stocks_ep <- n_distinct(episodes$stock_id)
+median_km  <- min(km$duration[km$surv <= 0.5])
+long_eps   <- episodes |> filter(duration >= 9)
+recent_eps <- episodes |> filter(start >= 2000)
+listify <- function(x) if (length(x) <= 1) x else paste0(paste(head(x, -1), collapse = ", "), ", and ", tail(x, 1))
+```
+
+This page applies three standard methods from epidemiology and time-series analysis to the biomass-to-limit indicator used across the site: each stock's estimated biomass divided by its limit reference point (LRP), so a value below 1 means below the limit. It covers the eight stocks with an assessment time series. Like the rest of the site, it is exploratory and not an official assessment. Code: `R/12_analysis.R`.
+
+## 1. Episodes below the limit
+
+An episode is a run of consecutive years below the limit. It ends when the stock is back at or above the limit. An episode still running in a stock's last year of data is **censored**: we know it lasted at least that long, but not when it ended.
+
+```{r}
+#| label: episode-timeline
+#| fig-height: 4.6
+#| fig-width: 10
+#| fig-alt: "Timeline of episodes below the limit reference point for each assessed stock, 1951 to 2021."
+lvls <- unname(stock_short[c("sablefish", "halibut", "pcod_5abcd", "herring_sog", "herring_wcvi",
+                              "herring_cc", "herring_prd", "herring_hg")])
+ep_plot <- episodes |>
+  mutate(label = factor(unname(stock_short[stock_id]), levels = rev(lvls)),
+         status = if_else(recovered, "Recovered", "Still below in last year (censored)"))
+ggplot(ep_plot) +
+  geom_segment(aes(x = start - 0.45, xend = end + 0.45, y = label, yend = label, colour = status),
+               linewidth = 5) +
+  scale_colour_manual(NULL, values = c("Recovered" = red, "Still below in last year (censored)" = "#E3B706")) +
+  scale_y_discrete(drop = FALSE) +
+  scale_x_continuous(NULL, breaks = seq(1950, 2020, 10), limits = c(1950, 2022)) +
+  labs(y = NULL, caption = "Each bar is one episode below the limit reference point. Sablefish and Pacific halibut had none.") +
+  theme_bcstock() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+- There were **`r n_ep` episodes** across `r n_stocks_ep` stocks. `r n_ep - n_cens` ended with the stock back above its limit; `r n_cens` (`r listify(unname(stock_short[episodes$stock_id[!episodes$recovered]]))`, from `r min(episodes$start[!episodes$recovered])`) was still running in the last year of data.
+- Episodes lasted from `r min(episodes$duration)` to `r max(episodes$duration)` years. `r nrow(long_eps)` lasted 9 years or more: `r listify(sprintf("%s (%d to %d)", stock_short[long_eps$stock_id], long_eps$start, long_eps$end))`.
+- Sablefish and Pacific halibut were above their limits in every year of their series.
+
+```{r}
+#| label: km-plot
+#| fig-height: 4.4
+#| fig-width: 8
+#| fig-alt: "Kaplan-Meier curve of the proportion of episodes still below the limit by number of years."
+km_plot <- bind_rows(tibble(duration = 0, surv = 1, lower = 1, upper = 1), km) |>
+  mutate(lower = coalesce(lower, surv), upper = coalesce(upper, surv))
+ggplot(km_plot, aes(duration, surv)) +
+  geom_rect(aes(xmin = duration, xmax = lead(duration, default = max(duration)),
+                ymin = lower, ymax = upper), fill = main, alpha = 0.15) +
+  geom_step(colour = main, linewidth = 1.1) +
+  geom_hline(yintercept = 0.5, linetype = "dashed", colour = grey, linewidth = 0.4) +
+  scale_x_continuous("Years since falling below the limit", breaks = 0:12) +
+  scale_y_continuous("Proportion of episodes still below", labels = scales::percent, limits = c(0, 1)) +
+  labs(caption = "Kaplan-Meier estimate. Shaded: 95% confidence interval (Greenwood, log-log). Dashed line: 50%.") +
+  theme_bcstock()
+```
+
+The Kaplan-Meier estimate of **median time to recovery is `r median_km` years**. The curve has two parts: many episodes were short (one or two years, often single low years), while the episodes from the late 1960s and the 2000s lasted much longer. With `r n_ep` episodes from eight stocks, and several stocks contributing more than one episode, the confidence interval is wide and the curve describes past episodes rather than predicting future ones.
+
+## 2. Sensitivity analysis: how much depends on the limit?
+
+The limit reference points used here are approximate, and some are derived rather than official (see [Methods and data](methods.qmd)). This analysis recalculates the results with each limit 10% and 20% lower and higher than the value used.
+
+```{r}
+#| label: sensitivity-plot
+#| fig-height: 4.6
+#| fig-width: 10
+#| fig-alt: "Years below the limit reference point for each stock when the limit is moved from 20 percent lower to 20 percent higher."
+sens_plot <- sens |>
+  mutate(label = factor(unname(stock_short[stock_id]), levels = lvls),
+         change = factor(sprintf("%+d%%", round(100 * (multiplier - 1))),
+                         levels = c("-20%", "-10%", "+0%", "+10%", "+20%")))
+levels(sens_plot$change)[levels(sens_plot$change) == "+0%"] <- "As used"
+ggplot(sens_plot, aes(change, years_below, group = label)) +
+  geom_line(colour = main, linewidth = 0.8) +
+  geom_point(aes(fill = change == "As used"), shape = 21, size = 2.6, colour = "#111111") +
+  scale_fill_manual(values = c(`TRUE` = "#111111", `FALSE` = "white"), guide = "none") +
+  facet_wrap(~ label, nrow = 2) +
+  labs(x = "Limit reference point, relative to the value used", y = "Years below the limit") +
+  theme_bcstock() +
+  theme(axis.text.x = element_text(size = 8))
+```
+
+```{r}
+#| label: sensitivity-summary
+tot <- sens |> group_by(multiplier) |>
+  summarise(years_below = sum(years_below), years = sum(years), episodes = sum(episodes),
+            latest = list(stock_id[latest_below]), .groups = "drop")
+at  <- function(m) tot |> filter(multiplier == m)
+same_latest <- n_distinct(map_chr(tot$latest, ~ paste(sort(.x), collapse = ","))) == 1
+```
+
+- With the limits as used, `r at(1)$years_below` of `r at(1)$years` stock-years (`r round(100 * at(1)$years_below / at(1)$years)`%) are below the limit, in `r at(1)$episodes` episodes. With every limit 20% lower, that falls to `r at(0.8)$years_below` stock-years and `r at(0.8)$episodes` episodes; with every limit 20% higher, it rises to `r at(1.2)$years_below` stock-years and `r at(1.2)$episodes` episodes.
+- `r if (same_latest) paste0("The latest-year result does not change: ", listify(unname(stock_short[at(1)$latest[[1]]])), " is the only stock below its limit in its latest year under all five versions.") else "The latest-year result changes for at least one stock; see the chart."`
+- So the exact count of years below the limit depends on where the limit is set, but the main pattern (the late 1960s low, the 2000s low on three herring areas plus Haida Gwaii, and Haida Gwaii's position in 2018) holds across the range tested.
+
+## 3. Recent trends
+
+For each stock, a log-linear regression over its latest 10 years estimates the average change per year in biomass relative to the limit. The 95% confidence intervals use the Newey-West estimator, which allows for autocorrelation between neighbouring years.
+
+```{r}
+#| label: trend-plot
+#| fig-height: 4.2
+#| fig-width: 9
+#| fig-alt: "Forest plot of average percent change per year over the latest 10 years for each assessed stock, with 95 percent confidence intervals."
+tr <- trends |>
+  mutate(label = sprintf("%s (%d to %d)", stock_short[stock_id], from, to),
+         label = fct_reorder(label, pct_per_year),
+         direction = factor(direction, levels = c("Increasing", "No significant trend", "Decreasing")))
+ggplot(tr, aes(pct_per_year, label)) +
+  geom_vline(xintercept = 0, colour = grey, linewidth = 0.5) +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.25, orientation = "y", colour = "#111111") +
+  geom_point(aes(fill = direction), shape = 21, size = 3.4, colour = "#111111") +
+  scale_fill_manual(NULL, values = c("Increasing" = main, "No significant trend" = "white", "Decreasing" = red),
+                    drop = FALSE) +
+  labs(x = "Average change per year (%), latest 10 years", y = NULL,
+       caption = "Points: estimate. Bars: 95% confidence interval (Newey-West, lag 2).") +
+  theme_bcstock() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+```{r}
+#| label: trend-summary
+inc <- trends |> filter(direction == "Increasing")
+dec <- trends |> filter(direction == "Decreasing")
+nst <- trends |> filter(direction == "No significant trend")
+fmt_tr <- function(d) listify(sprintf("%s (%+.1f%% per year, 95%% CI %+.1f to %+.1f)",
+                                      stock_short[d$stock_id], d$pct_per_year, d$lower, d$upper))
+```
+
+- **Statistically significant increase:** `r if (nrow(inc)) fmt_tr(inc) else "none"`.
+- **Statistically significant decrease:** `r if (nrow(dec)) fmt_tr(dec) else "none"`.
+- **No statistically significant trend:** `r if (nrow(nst)) fmt_tr(nst) else "none"`.
+
+These intervals describe year-to-year variation around a straight line. They do not include the uncertainty in the stock assessments themselves, which RAM Legacy does not provide, so the true uncertainty is larger. Assessment outputs are also smoothed model estimates, which makes neighbouring years more alike than raw survey data would be. With 10 points per stock, the Newey-West correction is approximate.
+
+## Limitations
+
+- These analyses use the same compiled assessment series as the rest of the site, which end between 2018 and 2021 and can lag DFO's latest advice.
+- Episodes from the same stock are not independent, and herring areas share coast-wide conditions, so the Kaplan-Meier curve is descriptive.
+- The sensitivity analysis moves all limits by the same proportion at once. Real errors in individual limits could go in different directions.

@@ -124,13 +124,14 @@ All steps are R scripts in the [GitHub repository](https://github.com/emmabranch
 5. `07_make_figures.R` and `08_map_cards.R`: figures, map, and cards.
 6. `09_render_reports.R`: renders one parameterised 2-page PDF per stock.
 7. `10_make_site_files.R` and `11_make_banner.R`: stock pages, card styles, and the home page banner.
-8. `quarto render`: builds this website.
+8. `12_analysis.R`: episodes below the limit, the sensitivity analysis of the limits, and recent trends for the [Analysis](analysis.qmd) page.
+9. `quarto render`: builds this website.
 
 ## Limitations
 
 - RAM Legacy copies published assessments, so the time series end between 2018 and 2021 and may not match DFO's latest advice.
 - Limit reference points used for the common indicator are approximate, and some are derived rather than official.
-- Point estimates only. Assessment uncertainty is not shown.
+- Point estimates only. Assessment uncertainty is not shown; the [Analysis](analysis.qmd) page tests how much the results depend on the limit reference points.
 - Map pins mark general areas, not stock boundaries.
 - National landings data group several BC species together, so they are not used for stock-level conclusions.
 - Spot prawn and Dungeness crab have no compiled time series; their status here relies entirely on DFO's survey response.
