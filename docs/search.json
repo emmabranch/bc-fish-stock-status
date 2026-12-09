@@ -235,7 +235,7 @@
     "href": "index.html",
     "title": "BC fish stock status. Ten fish and shellfish stocks, and the evidence behind each one.",
     "section": "",
-    "text": "Exploratory rapid assessment toolkit · R · Quarto · open data\n\n\nAn open-data look at the status of ten British Columbia fish and shellfish stocks, how they have changed, and how much evidence sits behind each one.\nExplore the map Read the story\nBackground: average Pacific herring biomass relative to the limit reference point across five areas, one stripe per year, 1951 to 2018.\n10\nstocks across 6 species\n\n\n8\nwith an assessment time series\n\n\n71\nyears of biomass estimates (1951 to 2021)\n\n\n7/7\nassessed stocks where the latest estimate agrees with DFO's 2024 zone\n\n\n1\nstock below its limit reference point in its latest year"
+    "text": "Exploratory rapid assessment toolkit · R · Quarto · open data\n\n\nAn open-data look at the status of ten British Columbia fish and shellfish stocks, how they have changed, and how much evidence sits behind each one.\nExplore the map Read the story Code on GitHub\nBackground: average Pacific herring biomass relative to the limit reference point across five areas, one stripe per year, 1951 to 2018.\n10\nstocks across 6 species\n\n\n8\nwith an assessment time series\n\n\n71\nyears of biomass estimates (1951 to 2021)\n\n\n7/7\nassessed stocks where the latest estimate agrees with DFO's 2024 zone\n\n\n1\nstock below its limit reference point in its latest year"
   },
   {
     "objectID": "index.html#map",
@@ -245,11 +245,11 @@
     "text": "Where the stocks are"
   },
   {
-    "objectID": "index.html#seventy-years-in-one-picture",
-    "href": "index.html#seventy-years-in-one-picture",
+    "objectID": "index.html#seven-decades-in-one-picture",
+    "href": "index.html#seven-decades-in-one-picture",
     "title": "BC fish stock status. Ten fish and shellfish stocks, and the evidence behind each one.",
-    "section": "Seventy years in one picture",
-    "text": "Seventy years in one picture\n\nEach row is a stock and each stripe is a year. Red years are below the stock’s limit reference point, the level below which DFO considers serious harm to be occurring. Herring rows show a coast-wide low in the late 1960s and a second, later low on the West Coast of Vancouver Island, the Central Coast, and Prince Rupert District. Haida Gwaii herring is the one stock below its limit in its most recent year, which matches its Critical zone in DFO’s 2024 survey."
+    "section": "Seven decades in one picture",
+    "text": "Seven decades in one picture\n\nEach row is a stock and each stripe is a year. Red years are below the stock’s limit reference point, the level below which DFO considers serious harm to be occurring. Herring rows show a coast-wide low in the late 1960s and a second, later low on the West Coast of Vancouver Island, the Central Coast, and Prince Rupert District. Haida Gwaii herring is the one stock below its limit in its most recent year, which matches its Critical zone in DFO’s 2024 survey."
   },
   {
     "objectID": "index.html#what-this-is-and-what-it-is-not",

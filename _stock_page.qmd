@@ -31,6 +31,7 @@ make_card(s, show_gaps = FALSE)
 :::: {.column width="60%"}
 ```{r}
 #| label: trend
+#| fig-alt: !expr 'if (s$data_tier != "D") paste0("Line chart of biomass relative to the limit reference point (log scale) by year for ", s$stock_name, ". The shaded band marks years below the limit.") else paste0("No assessment time series is available for ", s$stock_name, ".")'
 #| fig-width: 8
 #| fig-height: 5.4
 if (s$data_tier != "D") plot_trend(timeseries, stocks, params$stock_id) else plot_no_data(s)
@@ -48,6 +49,7 @@ cat(glue("\n\n[Download the 2-page rapid assessment (PDF)](../reports/output/rap
 ```{r}
 #| label: kobe
 #| results: asis
+#| fig-alt: !expr 'paste0("Kobe plot for ", s$stock_name, ": biomass relative to Bmsy on the horizontal axis and fishing pressure relative to Fmsy on the vertical axis, one point per year, with an arrow to the latest year.")'
 #| fig-width: 7
 #| fig-height: 5
 #| out-width: "75%"

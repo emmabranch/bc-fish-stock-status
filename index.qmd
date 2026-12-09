@@ -34,7 +34,7 @@ yrs     <- range(timeseries$year[timeseries$metric == "b_lrp"])
 
 An open-data look at the status of ten British Columbia fish and shellfish stocks, how they have changed, and how much evidence sits behind each one.
 
-[Explore the map](#map){.btn .btn-accent} [Read the story](story.qmd){.btn .btn-ghost}
+[Explore the map](#map){.btn .btn-accent} [Read the story](story.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-fish-stock-status){.btn .btn-ghost}
 
 [Background: average Pacific herring biomass relative to the limit reference point across five areas, one stripe per year, 1951 to 2018.]{.hero-note}
 
@@ -67,7 +67,7 @@ div(
 make_stock_map(cards, link_prefix = "stocks/")
 ```
 
-## Seventy years in one picture
+## Seven decades in one picture
 
 ![](figures/coastwide_stripes.png){fig-alt="Stripes showing biomass relative to the limit reference point for eight BC stocks from 1951 to 2021."}
 
