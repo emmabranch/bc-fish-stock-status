@@ -235,7 +235,7 @@
     "href": "index.html",
     "title": "BC fish stock status. Ten fish and shellfish stocks, and the evidence behind each one.",
     "section": "",
-    "text": "Exploratory rapid assessment toolkit · R · Quarto · open data\n\n\nAn open-data look at the status of ten British Columbia fish and shellfish stocks, how they have changed, and how much evidence sits behind each one.\nExplore the map Read the story Code on GitHub\nBackground: average Pacific herring biomass relative to the limit reference point across five areas, one stripe per year, 1951 to 2018.\n10\nstocks across 6 species\n\n\n8\nwith an assessment time series\n\n\n71\nyears of biomass estimates (1951 to 2021)\n\n\n7/7\nassessed stocks where the latest estimate agrees with DFO's 2024 zone\n\n\n1\nstock below its limit reference point in its latest year"
+    "text": "Portfolio project · R · Quarto · open data\n\n\nAn open-data look at the status of ten British Columbia fish and shellfish stocks, how they have changed, and how much evidence sits behind each one.\nExplore the map Read the story Code on GitHub\nBackground: average Pacific herring biomass relative to the limit reference point across five areas, one stripe per year, 1951 to 2018.\n10\nstocks across 6 species\n\n\n8\nwith an assessment time series\n\n\n71\nyears of biomass estimates (1951 to 2021)\n\n\n7/7\nassessed stocks where the latest estimate agrees with DFO's 2024 zone\n\n\n1\nstock below its limit reference point in its latest year"
   },
   {
     "objectID": "index.html#map",
@@ -284,7 +284,7 @@
     "href": "analysis.html#sensitivity-analysis-how-much-depends-on-the-limit",
     "title": "Analysis",
     "section": "2. Sensitivity analysis: how much depends on the limit?",
-    "text": "2. Sensitivity analysis: how much depends on the limit?\nThe limit reference points used here are approximate, and some are derived rather than official (see Methods and data). This analysis recalculates the results with each limit 10% and 20% lower and higher than the value used.\n\n\n\n\n\n\n\n\n\n\nWith the limits as used, 98 of 490 stock-years (20%) are below the limit, in 22 episodes. With every limit 20% lower, that falls to 73 stock-years and 19 episodes; with every limit 20% higher, it rises to 140 stock-years and 28 episodes.\nThe latest-year result does not change: Herring: Haida Gwaii is the only stock below its limit in its latest year under all five versions.\nSo the exact count of years below the limit depends on where the limit is set, but the main pattern (the late 1960s low, the 2000s low on three herring areas plus Haida Gwaii, and Haida Gwaii’s position in 2018) holds across the range tested."
+    "text": "2. Sensitivity analysis: how much depends on the limit?\nThe limit reference points used here are approximate, and some are derived rather than official (see Methods). This analysis recalculates the results with each limit 10% and 20% lower and higher than the value used.\n\n\n\n\n\n\n\n\n\n\nWith the limits as used, 98 of 490 stock-years (20%) are below the limit, in 22 episodes. With every limit 20% lower, that falls to 73 stock-years and 19 episodes; with every limit 20% higher, it rises to 140 stock-years and 28 episodes.\nThe latest-year result does not change: Herring: Haida Gwaii is the only stock below its limit in its latest year under all five versions.\nSo the exact count of years below the limit depends on where the limit is set, but the main pattern (the late 1960s low, the 2000s low on three herring areas plus Haida Gwaii, and Haida Gwaii’s position in 2018) holds across the range tested."
   },
   {
     "objectID": "analysis.html#recent-trends",
@@ -312,7 +312,7 @@
     "href": "about.html#code-and-data",
     "title": "About",
     "section": "Code and data",
-    "text": "Code and data\nAll the code is on GitHub, and the processed data can be downloaded from the Methods and data page."
+    "text": "Code and data\nAll the code is on GitHub, and the processed data can be downloaded from the Methods page."
   },
   {
     "objectID": "about.html#other-projects",

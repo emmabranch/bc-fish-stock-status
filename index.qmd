@@ -28,7 +28,7 @@ yrs     <- range(timeseries$year[timeseries$metric == "b_lrp"])
 
 :::: {.hero-inner}
 
-[Exploratory rapid assessment toolkit · R · Quarto · open data]{.eyebrow}
+[Portfolio project · R · Quarto · open data]{.eyebrow}
 
 # BC fish stock status. [Ten fish and shellfish stocks, and the evidence behind each one.]{.accent}
 

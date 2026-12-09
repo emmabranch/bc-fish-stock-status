@@ -10,7 +10,7 @@ This is an exploratory personal project. It isn't an official assessment, it doe
 
 ## Code and data
 
-All the code is on [GitHub](https://github.com/emmabranch/bc-fish-stock-status), and the processed data can be downloaded from the [Methods and data](methods.qmd#downloads) page.
+All the code is on [GitHub](https://github.com/emmabranch/bc-fish-stock-status), and the processed data can be downloaded from the [Methods](methods.qmd#downloads) page.
 
 ## Other projects
 

@@ -37,7 +37,7 @@ website:
       - href: story.qmd
         text: Story
       - href: methods.qmd
-        text: Methods and data
+        text: Methods
       - href: about.qmd
         text: About
     right:

@@ -80,7 +80,7 @@ The Kaplan-Meier estimate of **median time to recovery is `r median_km` years**.
 
 ## 2. Sensitivity analysis: how much depends on the limit?
 
-The limit reference points used here are approximate, and some are derived rather than official (see [Methods and data](methods.qmd)). This analysis recalculates the results with each limit 10% and 20% lower and higher than the value used.
+The limit reference points used here are approximate, and some are derived rather than official (see [Methods](methods.qmd)). This analysis recalculates the results with each limit 10% and 20% lower and higher than the value used.
 
 ```{r}
 #| label: sensitivity-plot
