@@ -9,3 +9,6 @@ data/raw/
 reports/.quarto/
 
 **/*.quarto_ipynb
+
+# Local copy of the monthly build check output
+_check/

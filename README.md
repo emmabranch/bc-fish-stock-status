@@ -1,5 +1,7 @@
 # BC fish stock status: an exploratory rapid assessment toolkit
 
+[![Monthly build check](https://github.com/emmabranch/bc-fish-stock-status/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/bc-fish-stock-status/actions/workflows/monthly-check.yml)
+
 An exploratory, open-data project that compiles the status of ten British Columbia fish and shellfish stocks into a documented database, and produces standardised figures, a parameterised 2-page report for each stock, and a website.
 
 **Live site:** https://emmabranch.github.io/bc-fish-stock-status/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

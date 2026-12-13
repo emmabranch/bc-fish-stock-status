@@ -1,0 +1,27 @@
+Type: Project
+Package: bcfishstockstatus
+Title: BC fish stock status
+Version: 1.0.0
+Description: Packages needed to render the site. Used by the monthly build
+    check in .github/workflows/monthly-check.yml. The data pipeline scripts
+    in R/ may need more, and are run by hand.
+License: file LICENSE
+Imports:
+    DT,
+    data.table,
+    ggplot2,
+    ggrepel,
+    glue,
+    here,
+    htmltools,
+    janitor,
+    knitr,
+    leaflet,
+    patchwork,
+    plotly,
+    ragg,
+    readr,
+    rmarkdown,
+    scales,
+    systemfonts,
+    tidyverse
